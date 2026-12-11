@@ -1,0 +1,19 @@
+/* css modules 模块化css 要求小驼峰命名类名 */
+.box {
+  display: flex;
+  /* flex-direction: row; */
+  flex-direction: column;
+  border: 1px solid skyblue;
+  /* border-color: rgb(121, 53, 195); */
+  background-color: pink;
+  border-radius: 10px;
+  height: auto;
+  /* width: auto; */
+  width: 100%;
+  /* z-index: var(--z-top); */
+  padding: 0;
+  /* 它让元素的宽度（width）和高度（height）把边框（border）和内边距（padding）
+    也算进去，而不是在它们外面额外再加。 */
+  box-sizing: border-box;
+  gap: 25px;
+}

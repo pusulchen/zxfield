@@ -1,0 +1,90 @@
+React 中获取DOM ？
+React 的核心思想之一是声明式 UI 和虚拟 DOM。直接使用 getElementById 或 querySelector 等原生 DOM API 可能会绕过 React 的更新机制，导致 UI 状态与 React 组件状态不一致，从而引发难以调试的问题。
+import { useRef } from "React"
+useRef 被设计成只包含一个名为 current 的属性。
+在React组件中获取/操作 DOM，需要使用 useRef 钩子函数，分为两步：
+使用 useRef 生成 ref 对象，并与 JSX（dom标签） 绑定
+const inputRef = useRef(null)
+<input type='text' ref={inputRef} />
+注：想获取哪个DOM元素，就在它的标签上绑定一个 ref(固定标识)，把之前声明的 inputRef对象（useRef生成的ref对象）绑定。
+
+DOM可用时，此处通过 inputRef.current 拿到 DOM 对象
+console.log( inputRef.current )     // 此处指拿到 input DOM元素
+import { useEffect, useRef } from 'react';
+
+function SearchBox() {
+  // 1. 创建一个 ref 对象
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // 2. 组件挂载后，调用原生 focus()
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.focus(); // 👈 这里就是调用原生方法
+    }
+  }, []);
+
+  return (
+    <div>
+      {/* 3. 把 ref 绑到 input 上 */}
+      <input type="text" ref={inputRef} placeholder="搜索..." />
+    </div>
+  );
+}
+console.dir( ___ )    // 在控制台显示展开 ___(标签)
+import { useRef, useState } from "react";
+// 钩子函数、状态函数
+
+export default function LG06() {
+  // Raect getDOM —— useRef()
+  const setDOM = useRef(null);
+  
+  // 对useState解构赋值 [i, bi]，则 i 是局部变量
+  const [i, bi] = useState("");
+  const getValue = (e: React.ChangeEvent<HTMLInputElement>) => {
+    // e.target 指向引用事件e の标签
+    bi(e.target.value);
+  };
+  const oc = () => {
+    // 通过 setDOM.current 拿到标签 —— 绑ref的标签
+    console.log(setDOM.current);
+    console.dir(setDOM.current); // 显示标签属性、结构
+    console.log(setDOM);
+  };
+  return (
+    <div>
+      <input type="text" ref={setDOM} value={i} onChange={getValue} />
+      <button onClick={oc}>getDOM</button>
+    </div>
+  );
+}
+
+
+--------------------------------------------------------------------------------
+uuid dayjs 工具库
+
+库 _生成随机id，保证每条评论不重复：uuid    https://www.npmjs.com/package/uuid
+库 _格式化日期：dayjs    https://day.js.org/docs/en/installation/node-js
+
+
+dayjs(new Date().format(`MM-DD hh:mm`))
+
+--------------------------------------------------------------------------------
+哪些 DOM API 在 React 开发中仍然可以使用？
+
+虽然不推荐直接操作 React 管理的 DOM，但在以下情况下，你仍然可能会用到一些原生的 DOM API，但通常是通过 useRef 获取到 DOM 元素的引用之后再进行操作：
+访问 DOM 元素的属性和方法： 例如，获取 input 元素的 value，调用 video 元素的 play() 或 pause() 方法，设置元素的 focus() 等。这些操作通常是在通过 useRef 获取到 DOM 元素的引用后进行的。
+import React, { useRef, useEffect } from 'react';
+
+function MyInput() {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.focus(); // 安全地聚焦 input 元素
+    }
+  }, []);
+
+  return <input type="text" ref={inputRef} />;
+}
+与第三方 DOM 库集成： 当你需要将 React 组件渲染的 DOM 节点传递给第三方非 React 的 DOM 操作库时，你需要先通过 useRef 获取到该 DOM 节点的引用。
+处理不在 React 控制下的 DOM： 如果你的 React 应用需要与一些不是由 React 渲染的外部 DOM 元素进行交互（例如，在 React 应用中嵌入了一个使用原生 JavaScript 创建的 canvas 元素），那么你可能需要使用原生的 DOM API 来获取这些元素的引用并进行操作。

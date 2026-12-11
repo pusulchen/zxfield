@@ -1,0 +1,99 @@
+你需要把“文章长什么样（UI）”和“文章里写了什么（数据）”分开。
+核心是使用数组映射 ？
+// LGr.tsx
+import { articles, Article } from '../data'; // 👈 从外部文件引入
+//data是data.ts文件，使用其export的articles数组
+import ArticleCard from './ArticleCard';
+
+export default function LGr() {
+  return (
+    <div>
+      {articles.map((item) => (
+        <ArticleCard key={item.id} {...item} />
+      ))}
+    </div>
+  );
+}
+
+--------------------------------------------------------------------------------
+第一步：把数据抽离出来（数据源）
+不要写死在 JSX 里，定义一个数组：
+// 你的文章数据（以后这个数据可能是从后端 API 请求来的）
+const articles = [
+  { id: 1, title: "Embracing the Wind Field", author: "ZX", content: "no one can know it better than i do", link: "/msg01" },
+  { id: 2, title: "wind field", author: "ZX", content: "this is message01", link: "/msg02" },
+  { id: 3, title: "tree hole", author: "ZX", content: "no one can know it better than i do", link: "/msg03" },
+  // ... 哪怕有100篇文章，也只是在这个数组里加数据
+];
+
+第二步：只写一个“卡片组件”（模板）
+创建一个叫 ArticleCard.tsx 的组件。它只负责接收传进来的数据，并把它漂亮地展示出来。
+// ArticleCard.tsx
+import { Link } from 'react-router-dom';
+
+// 定义接收的数据类型
+type ArticleProps = {
+  id: number;
+  title: string;
+  author: string;
+  content: string;
+  link: string;
+};
+
+export default function ArticleCard({ title, author, content, link }: ArticleProps) {
+  return (
+    <Link to={link} className="article-card"> {/* 整个卡片点击跳转 */}
+      
+      {/* 左边浅黄色区域 */}
+      <div className="left-yellow-box">
+        <h5>{title}</h5>
+        <p>{author}</p>
+      </div>
+
+      {/* 右边白色区域 */}
+      <div className="right-white-box">
+        <p>{content}</p>
+      </div>
+
+    </Link>
+  );
+}
+
+(⚠️ 注意：这里用 <Link> 包住整个卡片，配合 CSS 的 text-decoration: none; color: inherit;，就能实现点击整个卡片跳转，且没有丑陋的下划线。)
+第三步：在你的主页面（如 LGr.tsx）里循环渲染
+现在，把数据通过 map 喂给这个模板组件：
+// LGr.tsx
+import ArticleCard from './ArticleCard'; // 引入你刚写的模板
+import lgr from './lgr.module.css';
+
+export default function LGr() {
+  // 数据在上面定义好了（或者从接口拿）
+  const articles = [ ... ];
+
+  return (
+    <div className={lgr.box}>
+      {/* 👇 核心：循环遍历数据，把每一项传给 ArticleCard */}
+      {articles.map((article) => (
+        <ArticleCard 
+          key={article.id} // 👈 React 必须要求的唯一 key
+          title={article.title}
+          author={article.author}
+          content={article.content}
+          link={article.link}
+        />
+      ))}
+    </div>
+  );
+}
+
+
+--------------------------------------------------------------------------------
+💡 为什么必须这么写？（三大好处）
+极度省代码：如果你有 100 篇文章，你的代码依然只有上面这几十行，不会因为文章变多而变成几千行。
+好维护：如果你觉得卡片不够圆滑，你想改一下颜色，你只需要改一次 ArticleCard.tsx，页面上所有 100 个卡片瞬间全部生效。
+数据驱动：以后如果你想让文章从数据库里读出来，你只需要把 articles 这个数组替换成 fetch 请求来的数据，你的 UI 代码一行都不用改！
+⚠️ 新手绝对要避开的 3 个坑：
+必须在循环里写 key={item.id}：React 需要这个来追踪谁是谁，不写会报黄字警告且性能变差。
+千万别在组件里面写死数据：卡片里只能写 {title} 这种变量，不能把“wind field”写死在里面，否则 100 个卡片全长得一模一样。
+传参不要用中括号：你在 map 循环里传参时，可以直接写成 title={article.title}，别写成 title={[article.title]}。
+把这个“1个模板 + 1个数组 + 1个map循环”的组合拳练熟，你的 React 就彻底入门了！

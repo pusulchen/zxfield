@@ -1,0 +1,99 @@
+.top-video {
+  position: absolute;
+  /* 👈 改成绝对定位 */
+  /* top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh; */
+  /* 👈 占满父元素的高度 */
+  /* object-fit: cover; */
+  /* 保证视频铺满不拉伸 */
+  /* transform: translate(-50%, -50%); */
+  /* z-index: 0; */
+  /*显示层级*/
+  /* pointer-events: auto; */
+  /* 确保能接收点击 */
+
+  /* position: fixed; */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: none;
+  z-index: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 杀浏览器默认边距 */
+body,
+html {
+  margin: 0;
+  padding: 0;
+}
+
+.App {
+  display: flex;
+  /* flex-direction: row; */
+  /* 横向排列 */
+  gap: 3vh 3vw;
+  /* gap: 5%; */
+  /* 左右两个盒子中间留 20px 的缝隙 */
+  /* height: auto; */
+  width: 100%;
+  max-width: 100vw;
+
+  /* background-color: rgba(255, 255, 255, 0.7); */
+
+  /* overflow-y: auto; */
+  /* 👇 关键限制：必须给它一个最大高度，它才会滚动 */
+  /* max-height: 100%; */
+}
+
+/* 定义css变量 ？ */
+:root {
+  --z-normal: 1;
+  --z-dropdown: 5;
+  --z-modal: 10;
+  --z-top: 55;
+}
+
+/* 列表半透明 + 毛玻璃效果 */
+/* !important 是 CSS 里的“最高优先级强制执行符”（你可以理解为“霸王条款”） */
+.App-left {
+  margin-top: 5vh;
+  margin-left: 5vw;
+  display: flex;
+  width: 85%;
+  /* height: 100%; */
+  gap: 5vh 5vw;
+  /* background-color: transparent; */
+  /* flex-direction: column; */
+  /* backdrop-filter: blur(10px); */
+  /* 兼容旧版safari的效果，与上面一行一样 */
+  /* -webkit-backdrop-filter: blur(10px); */
+  border-radius: 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  opacity: 0.7;
+}
+
+/* .list-group-item {
+  background-color: transparent !important;
+  border-color: rgba(255, 255, 255, 0.25);
+} */
+.App-ad {
+  display: flex;
+  width: 15%;
+  /* height: 100%; */
+  height: auto;
+  border-radius: 12px;
+
+  background-color: burlywood;
+  opacity: 0.7;
+}

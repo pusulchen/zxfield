@@ -1,0 +1,113 @@
+Redux 的替代方案
+轻量级的 React 状态管理库 ，返回一个 useStore Hook
+--------------------------------------------------------------------------------
+✅ 推荐的 Redux 替代方案：npm install zustand
+Zustand（最推荐）    
+🔁 在多个组件之间共享状态（比如数据、变量、函数），而不用层层 props 传递，也不需要写复杂的 Redux。
+import { create } from 'zustand'
+
+// 创建 store（全局状态）
+const useStore = create((set) => ({  // state 指整驼对象，对象被Zustand管理起来
+  count: 0,
+  increment: () => set((state) => ({ count: state.count + 1 })),
+}))
+
+// 在组件中使用
+function Counter() {
+  const { count, increment } = useStore()
+  return (
+    <div>
+      <p>{count}</p>
+      <button onClick={increment}>+1</button>
+    </div>
+  )
+}
+
+优点
+：可以和 React、Next.js、React Native 搭配用。
+学习成本低，不需要样板代码（boilerplate）
+使用方式更接近普通 React Hooks
+支持中间件、持久化等高级功能
+用法示例
+：
+// store.ts
+import { create } from 'zustand';
+
+const useStore = create((set) => ({
+  count: 0,
+  increment: () => set((state) => ({ count: state.count + 1 })),
+}));
+
+export default useStore;
+
+// 在组件中使用
+const Component = () => {
+  const { count, increment } = useStore();
+  return <button onClick={increment}>{count}</button>;
+};
+
+官网：
+https://zustand-demo.pmnd.rs/
+
+--------------------------------------------------------------------------------
+简明扼要地说，Zustand 使用就 3 步，每一步我都标清楚做什么：
+
+✅ 第一步：安装依赖
+
+✅ 第二步：创建 store
+👉 定义全局状态和操作函数
+const useStore = create((set, get) => ({
+  // 状态
+  count: 0,
+
+  // 修改状态的方法
+  increment: () => set(state => ({ count: state.count + 1 })),
+  // state ?
+  // { count: state.count + 1 } 这个对象就是 state
+
+  // 可以读取当前状态
+  log: () => console.log(get().count)   // get() 是无参函数，返回的是“整个 state 对象”，你要 .count 来取字段。
+}))
+// src/store/useCounterStore.ts
+import { create } from 'zustand'
+
+export const useCounterStore = create((set) => ({  // retuen
+  count: 0,
+  increment: () => set(state => ({ count: state.count + 1 })),
+}))
+
+注：create 方法？
+create(函数) → 返回一个 useStore Hook
+函数里面写状态和操作，用 set 改、用 get 取
+返回一个 hook，能在组件里直接调用    |    const { count, increment } = useStore()
+state 对象就是你自己 return 出来的那一坨值，Zustand 帮你保存和操作。变量名state\count\increment不是内置的，是自己写的
+这里这个对象就是 state：
+ts复制编辑({
+  count: 0,
+  increment: () => ...
+})
+Zustand 会把你这个对象内部管理起来，然后通过：
+set()
+ ➜ 修改它
+get()
+ ➜ 读取它
+✅ 第三步：在组件中使用
+👉 像调用 hook 一样取值 & 改值
+import { useCounterStore } from '../store/useCounterStore'
+
+function App() {
+  const { count, increment } = useCounterStore()
+  return (
+    <div>
+      <p>{count}</p>
+      <button onClick={increment}>+1</button>
+    </div>
+  )
+}
+
+--------------------------------------------------------------------------------
+🧠 总结口诀：
+1. 装 zustand
+2. 建 store（useXXXStore）
+3. 组件里用这个 hook
+

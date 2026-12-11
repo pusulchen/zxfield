@@ -1,0 +1,116 @@
+🔹 什么是 Promise？
+Promise 、约定（承诺）
+是 JavaScript 处理 异步操作 的对象，常用于 网络请求、定时任务、文件读取 等需要等待的操作。
+✅ Promise 的 3 种状态
+pending（进行中）：Promise 刚创建，还未完成。
+fulfilled（已成功）：操作完成，调用 resolve()，Promise 进入 成功状态。
+rejected（已失败）：操作失败，调用 reject()，Promise 进入 失败状态。
+--------------------------------------------------------------------------------
+🔹 基本使用
+✅ 1. 创建一个 Promise
+const myPromise = new Promise((resolve, reject) => {
+  setTimeout(() => {
+    let success = true; // 改为 false 可测试 reject
+    if (success) {
+      resolve("操作成功！");
+    } else {
+      reject("操作失败！");
+    }
+  }, 2000);
+});
+
+console.log("Promise 创建后，等待结果...");
+
+✅ 解释：
+new Promise((resolve, reject) => { ... })
+resolve(value): 成功时调用，value 是返回结果。
+reject(error): 失败时调用，error 是错误信息。
+
+setTimeout() 模拟异步操作，2 秒后返回成功或失败。
+--------------------------------------------------------------------------------
+✅ 2. 处理 Promise 结果
+Promise 通过 .then() 处理成功，.catch() 处理失败
+myPromise
+  .then(result => {
+    console.log("成功:", result);
+  })
+  .catch(error => {
+    console.error("失败:", error);
+  })
+  .finally(() => {
+    console.log("Promise 执行完成");
+  });
+
+✅ 解释：
+.then(result => {...})：如果 resolve() 被调用，执行这个函数。
+.catch(error => {...})：如果 reject() 被调用，执行这个函数。
+.finally(() => {...})：无论成功还是失败，都会执行。
+--------------------------------------------------------------------------------
+🔹 Promise 的实际应用
+✅ 3. Promise 结合 fetch()
+fetch("https://jsonplaceholder.typicode.com/posts/1")
+  .then(response => response.json()) // 解析 JSON
+  .then(data => console.log("数据获取成功:", data))
+  .catch(error => console.error("请求失败:", error));
+
+✅ 说明：
+fetch() 返回一个 Promise，当（请求完成时） resolve。
+.then(response => response.json()) 解析响应数据。
+.catch(error => {...}) 处理请求失败情况。
+--------------------------------------------------------------------------------
+✅ 4. Promise.all()（多个 Promise 并行执行）
+const p1 = fetch("https://jsonplaceholder.typicode.com/posts/1").then(res => res.json());
+const p2 = fetch("https://jsonplaceholder.typicode.com/posts/2").then(res => res.json());
+
+Promise.all([p1, p2])
+  .then(results => console.log("所有请求成功:", results))
+  .catch(error => console.error("其中一个请求失败:", error));
+
+✅ 特点：
+Promise.all([p1, p2]) 并行执行多个请求。
+只有所有请求都成功，.then() 才会执行。
+如果有一个失败，.catch() 立即触发。
+--------------------------------------------------------------------------------
+✅ 5. Promise.race()（第一个完成的 Promise 返回）
+const p1 = new Promise(resolve => setTimeout(() => resolve("任务 1 完成"), 3000));
+const p2 = new Promise(resolve => setTimeout(() => resolve("任务 2 完成"), 1000));
+
+Promise.race([p1, p2])
+  .then(result => console.log("最先完成的任务:", result));
+
+✅ 特点：
+Promise.race([p1, p2]) 只返回最早完成的 Promise。
+适用于：请求超时处理，如谁先返回数据就用谁。
+--------------------------------------------------------------------------------
+✅ 6. async/await 代替 .then()
+async function fetchData() {
+  try {
+    const response = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+    const data = await response.json();
+    console.log("数据:", data);
+  } catch (error) {
+    console.error("错误:", error);
+  }
+}
+
+fetchData();
+✅ 优势：
+语法更清晰，不像 .then() 需要嵌套多个回调。
+try...catch 直接处理错误，更直观。
+--------------------------------------------------------------------------------
+🔹 数据获取与存储 ?
+json.parse() / json.strigify() 互为逆操作」の CP
+JSON.parse(*)        字符串 —— js对象、数组 （取数据、读localstorage、接口返回 时候用）
+JSON.stringify(*)    js对象 —— 字符串 （存 localStorage、发请求、调试打印）
+存储 ？
+localStorage （5-10MB）
+sessionStorage
+cookie（4KB）
+IndexDB
+完整操作大全 ？
+操作方法示例存localStorage.setItem(key, value)setItem('theme','dark')取localStorage.getItem(key)getItem('theme') → "dark"删除单个localStorage.removeItem(key)removeItem('token')全部清空localStorage.clear()一键清空所有数据遍历所有键值对Object.keys(localStorage)调试时超好用
+存储 localStorage.setItem('name','lulu') (键值对表形式，都必须是字符串)
+读取 ……
+删除 localStorage.removeItem('name')
+清除 ……
+--------------------完结奖励-伪代码（先写逻辑、人话草稿纸）-----

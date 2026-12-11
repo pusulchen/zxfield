@@ -1,0 +1,48 @@
+“复杂”的父子组件嵌套，useState()做不到 怎么实现通信？
+
+使用 Context 机制跨层级组件通信
+const SomeContext = createContext(defaultValue)
+const ThemeContext = createContext('light');
+参数 
+defaultValue：当读取上下文的组件上方的树中没有匹配的上下文时，希望该上下文具有的默认值。倘若没有任何有意义的默认值，可指定其为 null。该默认值是用于作为“最后的手段”的后备方案。它是静态的，永远不会随时间改变。
+返回值 
+createContext 返回一个上下文对象。
+--------------------------------------------------------------------------------
+
+
+实现：
+使用createContext 方法创建一个上下文对象 Ctx    ——> const Ctx=createContext()
+在顶层组件 （App）中(一般是在return 组件结构中)通过 <Ctx.Provider value={！！！}> 组件 提供数据|写内容
+在底层组件、可以不是最底层（B）中通过 useContext 钩子函数获取并消费 或使用数据，参数和接受值？用顶层组件的value值接收 const !!! =  useContext(Ctx)。完了就能在底层组件（App —> A —> B）在B中用App的数据！！！
+--------------------------------------------------------------------------------
+import { createContext, useContext } from "react";
+
+const Ctx = createContext("this is default value");
+// 1. createContext() 创建一个 Context 对象，
+// App -> A - > B
+function A() {
+  return (
+    <div>
+      this is Acomponent name
+      <B />
+      {/* A 组件中嵌套 B 组件 */}
+    </div>
+  );
+}
+function B() {
+  const prB = useContext(Ctx);
+  // 2. useContext() 获取 Context 对象的值，value={msg}
+  return <div>this is Bcomponent name,{prB}</div>;
+}
+export default function LG11() {
+  const msg = `this is app name`;
+  return (
+    <div>
+      <Ctx.Provider value={msg}>
+        {/* value={msg} 就是把msg值传给此标签内的标签使用 */}
+        <A />
+      </Ctx.Provider>
+    </div>
+  );
+}
+

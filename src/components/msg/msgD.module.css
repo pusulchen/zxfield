@@ -1,0 +1,10 @@
+.articleDetail {
+    /* max-width: 800px; */
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.7);
+    /* background-image 只作用于当前层级的背景图，无法控制根背景隐藏 */
+    /* background-image: none; */
+    backdrop-filter: blur(100px);
+    padding: 20px;
+
+}

@@ -1,0 +1,49 @@
+自定义hook函数 ？
+以 use 打头的函数，通过自定义Hook函数可以用来实现逻辑的封装和复用。
+
+不封装直接实现 => 封装自定义Hook实现 => 抽象实现的通用逻辑
+import { useState } from "react";
+// export default function LG14() {
+//   // 1.自定义hook的作用是将一些逻辑抽离出来，方便复用和维护。
+//   // 自定义hook是一个函数，函数名以use开头，函数内部可以使用其他hook。
+//   // 自定义hook可以返回任何值，包括对象、数组、函数等。自定义hook可以接收参数，也可以返回参数。
+//   const [state, setState] = useState(true);
+//   const m1 = () => {
+//     setState(!state);
+//   };
+//   const pap = `this is app`;
+//   return (
+//     <div>
+//       {state && pap}
+//       <br />
+//       <button onClick={m1}>taggle</button>
+//     </div>
+//   );
+// }
+
+// 返回类型 元组（tuple）类型
+function useToggle(): [boolean, () => void] {
+  // 可复用的逻辑代码
+  const [state, setState] = useState(true);
+  const m1 = () => {
+    setState((prev) => !prev); // prev是上一个状态，prev是一个函数，返回值是一个布尔值
+  };
+  return [state, m1];
+  // return { state, m1 };
+}
+export default function LG14() {
+  // 2.封装自定义Hook
+  // 自定义hook的作用是将一些逻辑抽离出来，方便复用和维护。
+  // 自定义hook是一个函数，函数名以use开头，函数内部可以使用其他hook。
+  // 解构赋值
+  const [state, m1] = useToggle();
+  const pap = `this is app`;
+  return (
+    <div>
+      {state && <div>{pap}</div>}
+      {/* <br /> */}
+      <button onClick={m1}>toggle</button>
+    </div>
+  );
+}
+

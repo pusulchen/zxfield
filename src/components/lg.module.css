@@ -1,0 +1,29 @@
+/* css modules 模块化css 要求小驼峰命名类名 */
+.avatar {
+    display: inline-block;
+    width: 100%;
+    height: 10vh;
+    /* background-color: aqua; */
+    background-color: transparent;
+    /* opacity: 0.5; */
+    margin-bottom: 5%;
+}
+
+.avatar img {
+    width: auto;
+    height: 100%;
+    border-radius: 50%;
+    /* 等比例放大或缩小，直到完全填满整个盒子 */
+    object-fit: contain;
+    background-color: lightgray;
+}
+
+.box {
+    border: 1px solid skyblue;
+    border-radius: 10px;
+    /* border-color: rgb(121, 53, 195); */
+    background-color: pink;
+    height: 30vh;
+    width: 25%;
+    z-index: var(--z-top);
+}

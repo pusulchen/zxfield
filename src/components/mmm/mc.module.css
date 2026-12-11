@@ -1,0 +1,25 @@
+.box {
+    position: fixed;
+    /* background-color: wheat; */
+    background-color: transparent;
+    opacity: 0.5;
+    bottom: 0vh;
+    left: 0vw;
+    width: 75px;
+    height: 70px;
+    z-index: var(--z-top);
+    /* border-radius: 0 25% 0 0; */
+    /* background-image: url("../../assets/播放图标.png"); */
+    background-image: url("/public/播放图标.png");
+    /* 👇 必须加上下面这三句，不然图片不会居中 */
+    background-size: contain;
+    /* 或者用 contain，让图片按比例缩放以适应盒子 */
+    background-position: center;
+    /* 让图片居中 */
+    background-repeat: no-repeat;
+    /* 防止图片像地砖一样重复平铺 */
+}
+
+.hiddenAudio {
+    display: none;
+}
